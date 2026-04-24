@@ -1,63 +1,107 @@
-# Lab: Hurricane Map
-## Assignment
-## Worth: 40 points  
+# Assignment: Hurricane Forecast Map
+## Worth: 40 Points
 
+## Overview
 
-## Deliverable
-- `screencap_hurricane.png`
+The National Hurricane Center (NHC) issues advisories every six hours during active tropical storms, releasing shapefiles with each advisory that show the projected forecast track, the cone of uncertainty, and the historic path to date. They also publish daily wind speed probability products showing the forecasted likelihood of 34-, 50-, and 64-knot sustained winds across affected areas.
 
-### Overview
-Create a hurricane map with symbolized wind speed probabilities for a historic (or current) hurricane.
-
-### Download Source Data
-The National Hurricane Center monitors the Atlantic and Pacific basins for signs of tropical storm development and, when tropical storms develop, name and track them. When they become a tropical storm they begin issuing advisories every 6 hours until the storm has been downgraded and is no longer perceived as a tropical storm threat. The 6-hr advisories are typically released with shapefiles and kml files showing the projected path, the cone of uncertainty, and the historic path to-date. This goes along with a daily product of wind speed probabilities, a polygon product that provide the forecasted probabilities of 34-, 50-, and 64-knot sustained winds to help assess wind risk of potentially affected areas.
-
-Your job is to combine the projected path (both line and cone of uncertainty, the historic path, and the wind speed probabilities into a map product. Examples are included from past Hurricane Laura. The process for obtaining the data is:
-
-1) From the [Tropical Cyclone Advisory Archive](https://www.nhc.noaa.gov/archive/2021/), find Hurricane Ida (in the Atlantic).
-2) Select an advisory from before landfall (August 29, 2021):
-  - Click on the storm to see its Advisory Archive and:
-  - Use the "Graphics Archive" to select a particular advisory. Take note of the advisory number and the date.
-  - Take note of the date and specific advisory (e.g., `6` and `6a` are different.
-![hurricane_laura_forecast_advisories.png](hurricane_laura_forecast_advisories.png)
-3) Download the GIS Products (At `Analyses and Forecasts`->`GIS Products`, or at https://www.nhc.noaa.gov/gis/).
-  - You will need to know the date and the advisory number and find the appropriate zip files for the following two sections:
-  ![hurricane_gis_products.png](hurricane_gis_products.png). More details follow:
-  
-  - **Advisory Forecast Track, Cone of Uncertainty, and Watches/Warnings‡** Select the appropriate year at right. This produces a list of links to zip files of each of the advisories. An example advisory might look like this: `al132020_5day_006.zip` with the last three digits representing the advisory number (e.g., `006` in this example). Download and unzip the file file to reveal 4 shapefiles. You will use the point (`pts`), line (`lin`), and polygon (`pgn`) shapefiles.
-  
- ![hurricane_laura_advisory_archive.png](hurricane_laura_advisory_archive.png)
- - **Wind Speed Probabilities** Select the appropriate year at right. This gives a full list of wind speed probabilities for the whole year so hone in on the date you need to match the advisory and download the zip file. Download and extract the zip file. You will see files assoihated with 3 shapefiles for the 34-kt, 50-kt and 64-kt wind speed probabilities. You will only use the 64-kt wind speed probability, which will be named something like `2020082500_wsp64knt120hr_5km`where the first 10 characters are date/time in the form of `YYYYMMDDHH`, then the second part is `wsp64kt`to indicate 64-knot forecast and the final part is the forecast period (`120 hr`) and spatial resolution (`5km`).
- 
-  
-Ancilliary data for this project is available in this repository on `D2L`. When you unzip the `data.zip` file you will find spatial data related to political boundaries and oceans.
-
-- US States - `data/states/cb_2017_us_state_5m.shp`
-- World Countries - `data/countries/ne_50m_admin_0_countries.shp`
-- World Oceans - `data/water/simplified-water-polygons-complete-3857.shp`
-_update_ - World Oceans can be downloaded from https://osmdata.openstreetmap.de/data/water-polygons.html
-
-## Assignment
-
-
-
-### 0. Checkout this assignment and create a new branch named `assignment`. (2 pts)
-Perform all your work in the `assignment` branch. When you have completed the assignment, submit a `Pull request` to merge `assignment` -> `master`.
-
-### 1. Create a forecast map in QGIS of your hurricane (30 pts)
-Using QGIS, make a map with the following symbologies:
-
-![Figure 1](hurricane_sergio_map.png)
-
-This map should use the following:
-
-- Simple Fill Solid (countries) (2 pts)
-- Simple Fill Hatched (US States) (2 pts)
-- Categorized (wind speed probabilities) with a color ramp (2 pts)
-- Custom SVG for Hurricane Forecast Location (download from https://upload.wikimedia.org/wikipedia/commons/e/e3/Hurricane_north.svg) (2 pts)
-
-Take a screenshot of your final product and name it `screencap_hurricane.png`
+In this assignment you will download real NHC advisory data for **Hurricane Ida (2021)**, combine it with boundary and ocean data, and produce a professional-quality hurricane forecast map in QGIS using multiple symbology techniques.
 
 ## Deliverable
-Pull request to merge `assignment` branch to `master` containing the following file:
-- `screencap_hurricane.png`
+
+Submit a Pull Request merging a branch named `assignment` into `master`. Your branch must contain:
+
+| File | Points |
+|------|--------|
+| `screencap_hurricane.png` | 38 pts (see rubric below) |
+| Pull Request created with description | 2 pts |
+
+---
+
+## Step 0 — Create Your Working Branch
+
+Clone this repository using GitHub Desktop. Create a new branch named `assignment` and do all your work there.
+
+---
+
+## Step 1 — Download NHC Advisory Data for Hurricane Ida
+
+Hurricane Ida made landfall in Louisiana on **August 29, 2021**. You will use an advisory from just before landfall.
+
+### 1a. Find the Advisory Archive
+
+Go to the [NHC Tropical Cyclone Advisory Archive](https://www.nhc.noaa.gov/archive/2021/) and click on **Hurricane Ida** (Atlantic basin, storm code AL09). This opens Ida's advisory archive page.
+
+### 1b. Select a Pre-Landfall Advisory
+
+Use the **Graphics Archive** section to pick an advisory from **August 27 or 28, 2021** (before landfall on the 29th). Note the advisory number (e.g., Advisory 18 or 20). The advisory number and date must match across both datasets you download below.
+
+![Forecast advisories archive example](hurricane_laura_forecast_advisories.png)
+
+### 1c. Download the Forecast Track Shapefiles
+
+Go to [nhc.noaa.gov/gis/](https://www.nhc.noaa.gov/gis/) → **Advisory Forecast Track, Cone of Uncertainty, and Watches/Warnings** → select year **2021**.
+
+Find the zip file matching your chosen advisory. The filename format is: `al092021_5day_###.zip` where `###` is the three-digit advisory number (e.g., `al092021_5day_018.zip`).
+
+Download and unzip the file. You will find four shapefiles — you need:
+- `*_pts.shp` — forecast track point positions (individual forecast locations)
+- `*_lin.shp` — forecast track line (the path)
+- `*_pgn.shp` — cone of uncertainty polygon
+
+![Advisory archive file listing example](hurricane_laura_advisory_archive.png)
+
+### 1d. Download the Wind Speed Probability Shapefile
+
+Still on the [GIS Products page](https://www.nhc.noaa.gov/gis/), scroll to **Wind Speed Probabilities** → select year **2021**.
+
+Find the file matching your advisory date. The filename format is: `YYYYMMDDHH_wsp64knt120hr_5km.zip`
+
+You only need the **64-knot wind speed probability** shapefile (the highest wind speed tier). Download and unzip it.
+
+---
+
+## Step 2 — Download Ancillary Boundary Data
+
+Ancillary boundary and ocean data for this project is available on **D2L** (download `data.zip` from the Module 2 content page). Unzip the file — it contains:
+
+- **US States:** `data/states/cb_2017_us_state_5m.shp`
+- **World Countries:** `data/countries/ne_50m_admin_0_countries.shp`
+- **World Oceans:** `data/water/simplified-water-polygons-complete-3857.shp`
+
+> **Alternative for ocean data:** If the D2L file is unavailable, download the simplified water polygons directly from [osmdata.openstreetmap.de/data/water-polygons.html](https://osmdata.openstreetmap.de/data/water-polygons.html).
+
+---
+
+## Step 3 — Build the Map in QGIS
+
+Load all your layers into QGIS and apply the following symbologies. Use the example map below as a visual reference:
+
+![Example hurricane map](hurricane_sergio_map.png)
+
+### Required Symbologies (Rubric)
+
+| Layer | Symbology | Points |
+|-------|-----------|--------|
+| World Countries | Simple Fill — solid color (e.g., light tan or gray) | 6 pts |
+| US States | Simple Fill — **hatched** pattern (to visually distinguish from countries) | 6 pts |
+| World Oceans | Simple Fill — solid blue | 4 pts |
+| 64-kt Wind Speed Probabilities | **Categorized** symbology with a color ramp (classify by probability percentage) | 8 pts |
+| Cone of Uncertainty (`*_pgn.shp`) | Semi-transparent fill to show the forecast uncertainty area | 4 pts |
+| Forecast Track Line (`*_lin.shp`) | Single line symbol | 4 pts |
+| Forecast Track Points (`*_pts.shp`) | **Custom SVG marker** for the hurricane icon | 6 pts |
+
+**Hurricane SVG icon:** Download from [Wikimedia Commons](https://upload.wikimedia.org/wikipedia/commons/e/e3/Hurricane_north.svg) and save it locally. In QGIS Layer Properties → Symbology, choose `SVG marker` and browse to the downloaded file.
+
+### Map Layout Tips
+- Add a title, legend, scale bar, and north arrow using the Print Layout composer
+- Set the map extent to cover the Gulf of Mexico and US Gulf Coast
+- Make sure all layer CRS are consistent (reproject to EPSG:4326 or a suitable projected CRS if needed)
+
+---
+
+## Step 4 — Export and Submit
+
+Take a screenshot of your completed QGIS map and name it `screencap_hurricane.png`.
+
+Commit the file to the `assignment` branch, push to GitHub, and open a Pull Request from `assignment` → `master` with a description of your map. Do not merge — leave the PR open for instructor review.
